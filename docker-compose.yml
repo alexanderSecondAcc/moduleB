@@ -31,7 +31,7 @@ services:
     command: >
       sh -c "[ -f vendor/autoload.php ] || composer install --no-interaction;
              php artisan migrate --force --seed &&
-             php artisan serve --host=0.0.0.0 --port=8000"
+             php artisan serve --host=0.0.0.0 --port=8000 --no-reload"
 
 volumes:
   dbdata:

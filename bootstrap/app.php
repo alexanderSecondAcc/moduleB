@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureUserRole;
+use App\Http\Middleware\JsonUnescapedUnicode;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureAdmin::class,
             'role.user' => EnsureUserRole::class,
         ]);
+        $middleware->api(append: [JsonUnescapedUnicode::class]);
         // Неавторизованного в админке отправляем на форму входа
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })
